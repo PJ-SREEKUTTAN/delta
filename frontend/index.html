@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DELTA | College Assistant</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<section id="auth" hidden>
+  <div class="hero"><div class="logo big"></div><div class="slogan"><h2>Learn. Ask. Grow.</h2><p>Your smart assistant for<br>Sree Rama Government Polytechnic College.</p><i></i></div></div>
+  <div class="formside"><div class="formbox">
+    <div class="tabs even"><button type="button" id="tabLogin" class="on">Login</button><button type="button" id="tabSignup">Sign Up</button></div>
+    <h1 id="authTitle">Welcome Back</h1><p class="sub" id="authSub">Sign in to continue to DELTA</p>
+    <form id="authForm">
+      <label class="field" id="nameField" hidden><span data-i="user"></span><input name="name" placeholder="Full Name" aria-label="Full name" autocomplete="name"></label>
+      <label class="field"><span data-i="mail"></span><input name="email" type="email" placeholder="Email Address" aria-label="Email address" required autocomplete="email"></label>
+      <label class="field"><span data-i="lock"></span><input name="password" type="password" placeholder="Password" aria-label="Password" minlength="8" required><button type="button" id="eye" aria-label="Show password" data-i="eye"></button></label>
+      <div class="between" id="extras"><label class="check"><input type="checkbox" name="remember"> Remember me</label><button type="button" class="textbtn" id="forgot">Forgot password?</button></div>
+      <button class="primary" id="go">Login</button>
+    </form>
+    <p id="authMsg" role="status"></p>
+    <div class="or">or</div>
+    <button class="social" disabled><b class="g">G</b> Google sign-in (coming soon)</button>
+    <button class="social" disabled><b class="ms"></b> Microsoft sign-in (coming soon)</button>
+    <p class="switch"><span id="switchText">Don't have an account?</span> <button type="button" class="textbtn" id="switch">Sign up</button></p>
+  </div></div>
+</section>
+
+<div id="app" hidden>
+  <div id="scrim"></div>
+  <aside id="side"></aside>
+  <main>
+    <header id="top">
+      <button class="icon" id="menu" aria-label="Toggle sidebar" data-i="menu"></button>
+      <select id="dept" aria-label="Class"></select>
+      <input id="search" placeholder="Search resources..." aria-label="Search resources">
+      <span class="sp"></span>
+      <button class="icon" id="theme" aria-label="Toggle dark mode" data-i="moon"></button>
+      <button class="icon" id="full" aria-label="Fullscreen" data-i="expand"></button>
+      <button class="icon" id="bell" aria-label="Announcements" data-i="bell"></button>
+      <button class="avatar" id="who" aria-label="Profile"></button>
+    </header>
+
+    <section class="view chat" id="v-chat">
+      <div class="scroll" id="scroll">
+        <div class="welcome" id="welcome"><div class="mark"></div><b>DELTA</b><h2>Your College AI Assistant</h2><p class="sub">Ask anything about your college — syllabus, admissions, timetables and more.</p><div class="quick" id="quick"></div></div>
+        <div id="messages" aria-live="polite"></div>
+      </div>
+      <form id="composer"><button type="button" class="icon" id="attach" aria-label="Attach file (coming soon)" data-i="clip"></button><textarea id="input" rows="1" maxlength="4000" placeholder="Ask DELTA anything..." aria-label="Message"></textarea><button id="send" aria-label="Send" data-i="send"></button></form>
+    </section>
+
+    <section class="view" id="v-chats"><h1>Chats</h1><p class="sub">Your saved conversations.</p><div id="chatList" class="list"></div></section>
+    <section class="view" id="v-resources"><h1>Resources</h1><p class="sub">Official information and study materials, all in one place.</p><div class="tabs" id="cats"></div><div class="grid" id="cards"></div></section>
+    <section class="view" id="v-departments"><h1>Departments</h1><p class="sub">Diploma branches at the college.</p><div class="grid" id="deptCards"></div></section>
+    <section class="view" id="v-profile"><h1>Profile</h1><div class="card" id="profile"></div></section>
+    <section class="view" id="v-settings"><h1>Settings</h1><div class="card"><button class="primary" id="theme2">Switch light / dark</button></div></section>
+
+    <section class="view" id="v-dashboard"><h1>Dashboard</h1><p class="sub">Manage your college's DELTA system</p><div class="stats" id="stats"></div>
+      <div class="split"><div class="card"><h3>Recent Activity</h3><div id="activity" class="list"></div></div><div class="card"><h3>Quick Actions</h3><div id="actions" class="list"></div></div></div></section>
+    <section class="view" id="v-manage"><h1 id="manageTitle"></h1><p class="sub">Add, edit and remove entries.</p>
+      <form id="itemForm" class="card">
+        <select name="category" aria-label="Category"><option value="qa">Question &amp; Answer</option><option value="syllabus">Syllabus</option><option value="notes">Study Notes</option><option value="timetable">Timetable</option><option value="result">Result</option><option value="announcement">Announcement</option><option value="department">Department</option><option value="other">Other</option></select>
+        <input name="title" placeholder="Title or question" aria-label="Title" required>
+        <textarea name="body" placeholder="Answer or details" aria-label="Details" rows="3"></textarea>
+        <input name="source" placeholder="Official source name" aria-label="Source">
+        <input name="link" placeholder="Official link (https://...)" aria-label="Link">
+        <label class="upload">Upload document (PDF, TXT, MD, JPG, PNG)<input type="file" id="file" accept=".pdf,.txt,.md,.jpg,.jpeg,.png"></label>
+        <div class="row"><button class="primary">Save</button><button type="button" class="textbtn" id="cancel">Clear form</button></div>
+      </form><div class="grid" id="manageList"></div></section>
+    <section class="view" id="v-students"><h1>Student Management</h1><p class="sub">Registered student accounts.</p><div id="studentList" class="list"></div></section>
+    <footer>Created by OG Studios · Sree Rama Government Polytechnic College</footer>
+  </main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="/static/app.js"></script>
+</body></html>
